@@ -1,0 +1,43 @@
+@model IEnumerable<CinemaApp.Models.Genre>
+
+@{
+    ViewData["Title"] = "Liste des Genres";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-tags me-2"></i>Liste des Genres</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>Ajouter un Genre
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped mb-0 text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width: 25%;">ID</th>
+                    <th style="width: 75%;">Nom du Genre</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="2" class="text-muted py-4">Aucun genre enregistré pour le moment.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><span class="badge bg-secondary">@item.Id</span></td>
+                            <td class="fw-semibold">@item.Name</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
