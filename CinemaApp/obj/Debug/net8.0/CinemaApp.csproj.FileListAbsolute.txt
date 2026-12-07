@@ -130,3 +130,5 @@ D:\Bureau\dotNet\CinemaApp\obj\Debug\net8.0\refint\CinemaApp.dll
 D:\Bureau\dotNet\CinemaApp\obj\Debug\net8.0\CinemaApp.pdb
 D:\Bureau\dotNet\CinemaApp\obj\Debug\net8.0\CinemaApp.genruntimeconfig.cache
 D:\Bureau\dotNet\CinemaApp\obj\Debug\net8.0\ref\CinemaApp.dll
+d:\Bureau\dotNet\CinemaApp\obj\Debug\net8.0\CinemaApp.sourcelink.json
+d:\Bureau\dotNet\CinemaApp\bin\Debug\net8.0\Data\Seed\genres.json

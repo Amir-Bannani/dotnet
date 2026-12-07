@@ -1,50 +1,22 @@
 @model CinemaApp.Models.Movie
 
-@{
-    ViewData["Title"] = "Modifier le Film";
-}
+<h2>Modifier le Film</h2>
 
-<div class="row justify-content-center">
-    <div class="col-md-7">
-        <div class="card shadow-sm">
-            <div class="card-header bg-warning text-dark">
-                <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Modifier le Film</h4>
-            </div>
-            <div class="card-body p-4">
-                <form asp-action="Edit" method="post">
-                    @Html.AntiForgeryToken()
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-                    <input type="hidden" asp-for="Id" />
-
-                    <div class="mb-3">
-                        <label asp-for="Name" class="form-label fw-bold"></label>
-                        <input asp-for="Name" class="form-control" />
-                        <span asp-validation-for="Name" class="text-danger"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="GenreId" class="form-label fw-bold">Genre</label>
-                        <select asp-for="GenreId" class="form-select" asp-items="ViewBag.GenreId"></select>
-                        <span asp-validation-for="GenreId" class="text-danger"></span>
-                    </div>
-
-                    <div class="mb-3 form-check">
-                        <input asp-for="IsAvailable" class="form-check-input" type="checkbox" />
-                        <label asp-for="IsAvailable" class="form-check-label fw-semibold">
-                            Disponible en catalogue
-                        </label>
-                    </div>
-
-                    <div class="d-flex justify-content-between pt-3 border-top">
-                        <a asp-action="Index" class="btn btn-outline-secondary">
-                            <i class="bi bi-arrow-left me-1"></i>Retour
-                        </a>
-                        <button type="submit" class="btn btn-warning">
-                            <i class="bi bi-save me-1"></i>Enregistrer les modifications
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
+<form asp-action="Edit" method="post" class="w-50">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Titre</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
     </div>
-</div>
+    <div class="mb-3">
+        <label asp-for="GenreId" class="form-label">Genre</label>
+        <select asp-for="GenreId" class="form-select" asp-items="ViewBag.GenreId"></select>
+    </div>
+    <div class="mb-3 form-check">
+        <input asp-for="IsAvailable" class="form-check-input" />
+        <label asp-for="IsAvailable" class="form-check-label">Disponible</label>
+    </div>
+    <button type="submit" class="btn btn-warning">Enregistrer</button>
+    <a asp-action="Index" class="btn btn-secondary">Retour</a>
+</form>
